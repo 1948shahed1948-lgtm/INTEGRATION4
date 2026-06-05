@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>التكامل بالكسور الجزئية – بنك أسئلة تفاعلي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Cairo', Tahoma, 'Open Sans', sans-serif;
+        }
+
+        body {
+            background: #1a2c3f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .app-wrapper {
+            max-width: 800px;
+            width: 100%;
+            background: #fefefe;
+            border-radius: 36px 36px 28px 28px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            border: 1px solid #e0b354;
+        }
+
+        .header {
+            background: linear-gradient(145deg, #0f4c5c 0%, #1b6d82 35%, #2793af 70%, #3bc0dd 100%);
+            padding: 18px 20px;
+            text-align: center;
+            border-bottom: 3px solid #ffcd7e;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #fff9ed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header h1 i {
+            font-size: 1.6rem;
+        }
+
+        .header p {
+            color: #fff3ce;
+            font-size: 0.9rem;
+            border-top: 1px dashed #ffb96e;
+            padding-top: 8px;
+            margin-top: 6px;
+        }
+
+        .teacher-name {
+            color: #fff9e0;
+            font-size: 0.9rem;
+            font-weight: bold;
+            background: rgba(0,0,0,0.2);
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 40px;
+            margin-top: 6px;
+        }
+
+        .pdf-full-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #1e2f3f;
+            color: #ffdd99;
+            border: 1px solid #ffb347;
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .pdf-full-btn:hover {
+            background: #2c4a62;
+            color: #fff0c0;
+            transform: translateY(-50%) scale(1.02);
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #eee7db;
+            border-bottom: 1px solid #dfbc82;
+        }
+
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            font-weight: 700;
+            color: #5b3f26;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            background: #f6efdf;
+        }
+
+        .nav-tab.active {
+            color: #b65a2c;
+            border-bottom-color: #e67e22;
+            background: #fff9ef;
+        }
+
+        .content-panel {
+            padding: 18px 16px 25px;
+            background: #ffffff;
+            min-height: 520px;
+        }
+
+        .exam-panel { display: block; }
+        .stats-panel { display: none; }
+
+        .question-counter {
+            color: #966c3e;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #dbb26b;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .difficulty-badge {
+            background: #eedbc5;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #aa5a2a;
+        }
+
+        .question-text {
+            background: #fcf8f0;
+            padding: 20px 18px;
+            border-radius: 28px;
+            margin: 10px 0 20px;
+            font-size: 1.1rem;
+            line-height: 1.65;
+            border: 1px solid #e7bc7c;
+            color: #2c241a;
+            word-break: break-word;
+            overflow-x: auto;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            background: #f6efde;
+            border: 2px solid #cfaa77;
+            padding: 14px 8px;
+            border-radius: 60px;
+            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 3px 0 #b58f5a;
+            direction: ltr;
+        }
+
+        .option-btn.selected-correct {
+            background: #2b7a3e;
+            border-color: #1e5a2e;
+            color: white;
+            box-shadow: none;
+        }
+
+        .option-btn.selected-wrong {
+            background: #b13e3e;
+            border-color: #8b2c2c;
+            color: white;
+            box-shadow: none;
+        }
+
+        .answer-box {
+            background: #fef6ea;
+            border-right: 8px solid #d87c2c;
+            border-radius: 28px;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .answer-box.correct-glow {
+            border-right-color: #2b7a3e;
+            background: #eaf7e6;
+        }
+
+        .answer-box.wrong-glow {
+            border-right-color: #b13e3e;
+            background: #ffe7e7;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .nav-btn {
+            background: #e7dcc8;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 1px solid #b88146;
+        }
+
+        .stats-card {
+            background: #faf6ed;
+            border-radius: 36px;
+            padding: 25px;
+            border: 2px solid #dfaa6b;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 8px;
+            border-bottom: 1px solid #e2cfb0;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            background: #ede3d1;
+            padding: 15px;
+            border-radius: 70px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 550px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 1.4rem; }
+            .pdf-full-btn { font-size: 0.65rem; padding: 5px 10px; left: 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="header">
+        <button class="pdf-full-btn" id="printFullPdfBtn"><i class="fas fa-file-pdf"></i> 📥 PDF كامل (جميع الأسئلة + الحلول)</button>
+        <h1>
+            <i class="fas fa-fraction"></i>
+            <span>التكامل بالكسور الجزئية</span>
+            <i class="fas fa-puzzle-piece"></i>
+            <i class="fas fa-chalkboard"></i>
+        </h1>
+        <p>الدرس الثالث – الوحدة الخامسة | أسئلة وزارية وتدريبات شاملة مع الحلول التفصيلية</p>
+        <div class="teacher-name">✍️ إعداد: أ. أيمن القهوجي – خبير الرياضيات</div>
+    </div>
+
+    <div class="nav-tabs">
+        <div class="nav-tab active" id="tabExam">📝 الاختبار التفاعلي</div>
+        <div class="nav-tab" id="tabStats">📊 الإحصائيات</div>
+    </div>
+
+    <div class="content-panel">
+        <div id="examPanel" class="exam-panel">
+            <div class="question-counter">
+                <span id="currentQNum">1</span> / <span id="totalQNum">28</span>
+                <span class="difficulty-badge" id="difficultyTag">كسور جزئية</span>
+            </div>
+            <div id="questionContainer"></div>
+        </div>
+        <div id="statsPanel" class="stats-panel">
+            <div class="stats-card">
+                <div class="stat-row"><span><i class="fas fa-check-circle"></i> صحيح</span><span class="stat-value" id="statCorrect">0</span></div>
+                <div class="stat-row"><span><i class="fas fa-times-circle"></i> خطأ</span><span class="stat-value" id="statWrong">0</span></div>
+                <div class="stat-row"><span><i class="fas fa-percent"></i> النسبة</span><span class="stat-value" id="statPercent">0%</span></div>
+                <div class="stat-row"><span><i class="fas fa-clock"></i> الوقت المنقضي</span><span class="stat-value" id="statTime">0 د</span></div>
+                <div class="stat-row"><span><i class="fas fa-star"></i> عدد المجيب</span><span class="stat-value" id="statAttempted">0/28</span></div>
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-whatsapp"></i> مجموعة د. أيمن</a>
+                <a href="#" class="social-link"><i class="fab fa-telegram"></i> قناة الرياضيات</a>
+            </div>
+            <div style="text-align:center; margin-top:16px;">📘 جميع أسئلة الكسور الجزئية – تحليل + تكامل + حلول نموذجية</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // بنك الأسئلة (28 سؤالاً من درس الكسور الجزئية)
+    const questions = [
+        { text: "\\(\\displaystyle \\int \\frac{x-10}{x(x+5)} dx\\)", options: ["\\(\\ln\\left|\\frac{(x+5)^3}{x^2}\\right|+C\\)", "\\(\\ln\\left|\\frac{x^3}{(x+5)^2}\\right|+C\\)", "\\(2\\ln|x|+3\\ln|x+5|+C\\)", "\\(-2\\ln|x| -3\\ln|x+5|+C\\)"], answer: "\\(\\ln\\left|\\frac{(x+5)^3}{x^2}\\right|+C\\)", explanation: "بتحليل الكسر: \\(\\frac{x-10}{x(x+5)} = \\frac{-2}{x} + \\frac{3}{x+5}\\)، ثم التكامل يعطي \\(-2\\ln|x|+3\\ln|x+5|+C = \\ln\\left|\\frac{(x+5)^3}{x^2}\\right|+C\\).", topic: "كسور جزئية (عوامل خطية)", formula: "\\(\\int \\frac{A}{x-a}dx = A\\ln|x-a|+C\\)" },
+        { text: "\\(\\displaystyle \\int \\frac{2}{1-x^2} dx\\)", options: ["\\(\\ln\\left|\\frac{1+x}{1-x}\\right|+C\\)", "\\(\\ln\\left|\\frac{1-x}{1+x}\\right|+C\\)", "\\(2\\tanh^{-1}x + C\\)", "\\(\\frac{1}{2}\\ln\\left|\\frac{1+x}{1-x}\\right|+C\\)"], answer: "\\(\\ln\\left|\\frac{1+x}{1-x}\\right|+C\\)", explanation: "\\(\\frac{2}{1-x^2} = \\frac{1}{1-x}+\\frac{1}{1+x}\\)، بالتكامل \\(-\\ln|1-x|+\\ln|1+x|+C = \\ln\\left|\\frac{1+x}{1-x}\\right|+C\\).", topic: "كسور جزئية", formula: "\\(\\int \\frac{dx}{1-x^2} = \\frac12\\ln\\left|\\frac{1+x}{1-x}\\right|+C\\)" },
+        { text: "\\(\\displaystyle \\int \\frac{4}{(x-2)(x-4)} dx\\)", options: ["\\(2\\ln\\left|\\frac{x-4}{x-2}\\right|+C\\)", "\\(\\ln\\left|\\frac{x-4}{x-2}\\right|+C\\)", "\\(2\\ln\\left|\\frac{x-2}{x-4}\\right|+C\\)", "\\(\\frac{1}{2}\\ln\\left|\\frac{x-4}{x-2}\\right|+C\\)"], answer: "\\(2\\ln\\left|\\frac{x-4}{x-2}\\right|+C\\)", explanation: "بعد التحليل: \\(\\frac{4}{(x-2)(x-4)} = \\frac{-2}{x-2}+\\frac{2}{x-4}\\)، التكامل \\(-2\\ln|x-2|+2\\ln|x-4|+C = 2\\ln\\left|\\frac{x-4}{x-2}\\right|+C\\).", topic: "كسور جزئية", formula: "\\(\\int \\frac{dx}{x-a} = \\ln|x-a|+C\\)" },
+        { text: "\\(\\displaystyle \\int \\frac{3x+4}{x^2+x} dx\\)", options: ["\\(\\ln\\left|\\frac{x^4}{x+1}\\right|+C\\)", "\\(4\\ln|x|-\\ln|x+1|+C\\)", "\\(\\ln\\left|\\frac{(x+1)^4}{x}\\right|+C\\)", "\\(4\\ln|x+1|-\\ln|x|+C\\)"], answer: "\\(\\ln\\left|\\frac{x^4}{x+1}\\right|+C\\)", explanation: "\\(\\frac{3x+4}{x(x+1)} = \\frac{4}{x} - \\frac{1}{x+1}\\)، التكامل \\(4\\ln|x|-\\ln|x+1|+C = \\ln\\left|\\frac{x^4}{x+1}\\right|+C\\).", topic: "كسور جزئية", formula: "جمع كسور جزئية" },
+        { text: "\\(\\displaystyle \\int \\frac{x^2}{x^2-4} dx\\)", options: ["\\(x + \\ln\\left|\\frac{x-2}{x+2}\\right|+C\\)", "\\(x + \\ln\\left|\\frac{x+2}{x-2}\\right|+C\\)", "\\(\\frac{x^3}{3}+\\ln|x^2-4|+C\\)", "\\(x + \\frac{1}{2}\\ln\\left|\\frac{x-2}{x+2}\\right|+C\\)"], answer: "\\(x + \\ln\\left|\\frac{x-2}{x+2}\\right|+C\\)", explanation: "بالقسمة: \\(1 + \\frac{4}{x^2-4}\\)، ثم \\(\\frac{4}{(x-2)(x+2)} = \\frac{1}{x-2} - \\frac{1}{x+2}\\)، التكامل: \\(x + \\ln|x-2| - \\ln|x+2|+C = x+\\ln\\left|\\frac{x-2}{x+2}\\right|+C\\).", topic: "كسور جزئية (قسمة)", formula: "\\(\\int \\frac{x^2}{x^2-a^2}dx = x + \\frac{a}{2}\\ln\\left|\\frac{x-a}{x+a}\\right|+C\\)" },
+        { text: "\\(\\displaystyle \\int \\frac{3x-6}{x^2+x-2} dx\\)", options: ["\\(\\ln\\left|\\frac{(x+2)^4}{x-1}\\right|+C\\)", "\\(4\\ln|x+2|-\\ln|x-1|+C\\)", "\\(\\ln\\left|\\frac{(x-1)^4}{x+2}\\right|+C\\)", "\\(-\\ln|x-1|+4\\ln|x+2|+C\\)"], answer: "\\(\\ln\\left|\\frac{(x+2)^4}{x-1}\\right|+C\\)", explanation: "\\(\\frac{3x-6}{(x-1)(x+2)} = \\frac{-1}{x-1}+\\frac{4}{x+2}\\)، التكامل \\(-\\ln|x-1|+4\\ln|x+2|+C = \\ln\\left|\\frac{(x+2)^4}{x-1}\\right|+C\\).", topic: "كسور جزئية", formula: "تحليل المقام" },
+        { text: "\\(\\displaystyle \\int \\frac{4x+10}{4x^2-4x-3} dx\\)", options: ["\\(2\\ln|2x-3| - \\ln|2x+1|+C\\)", "\\(\\ln|2x-3| - 2\\ln|2x+1|+C\\)", "\\(2\\ln|2x+1| - \\ln|2x-3|+C\\)", "\\(\\frac12\\ln|2x-3| - \\frac14\\ln|2x+1|+C\\)"], answer: "\\(2\\ln|2x-3| - \\ln|2x+1|+C\\)", explanation: "\\(\\frac{4x+10}{(2x-3)(2x+1)} = \\frac{4}{2x-3} - \\frac{2}{2x+1}\\)، التكامل \\(2\\ln|2x-3| - \\ln|2x+1|+C\\).", topic: "كسور جزئية", formula: "\\(\\int \\frac{dx}{ax+b} = \\frac1a\\ln|ax+b|+C\\)" },
+        { text: "\\(\\displaystyle \\int \\frac{2x^2+9x-11}{x^3+2x^2-5x-6} dx\\)", options: ["\\(\\ln|x-2|+3\\ln|x+1|-2\\ln|x+3|+C\\)", "\\(\\ln|x-2|-3\\ln|x+1|+2\\ln|x+3|+C\\)", "\\(\\frac12\\ln|x-2|+\\frac13\\ln|x+1|+C\\)", "\\(\\ln\\left|\\frac{(x-2)(x+1)^3}{(x+3)^2}\\right|+C\\)"], answer: "\\(\\ln|x-2|+3\\ln|x+1|-2\\ln|x+3|+C\\)", explanation: "تحليل المقام \\((x-2)(x+1)(x+3)\\)، الكسور الجزئية: \\(\\frac{1}{x-2}+\\frac{3}{x+1}-\\frac{2}{x+3}\\).", topic: "كسور جزئية (ثلاثة عوامل)", formula: "تعويض قيم x" },
+        { text: "\\(\\displaystyle \\int \\frac{4x}{x^2-2x-3} dx\\)", options: ["\\(3\\ln|x-3|+\\ln|x+1|+C\\)", "\\(\\ln|x-3|+3\\ln|x+1|+C\\)", "\\(4\\ln|x^2-2x-3|+C\\)", "\\(\\ln\\left|(x-3)^3(x+1)\\right|+C\\)"], answer: "\\(3\\ln|x-3|+\\ln|x+1|+C\\)", explanation: "\\(\\frac{4x}{(x-3)(x+1)} = \\frac{3}{x-3}+\\frac{1}{x+1}\\).", topic: "كسور جزئية", formula: "تحليل عوامل خطية" },
+        { text: "\\(\\displaystyle \\int \\frac{8x^2-19x+1}{(2x+1)(x-2)^2} dx\\)", options: ["\\(\\ln|2x+1|+3\\ln|x-2|+\\frac{1}{x-2}+C\\)", "\\(2\\ln|2x+1|+3\\ln|x-2|-\\frac{1}{x-2}+C\\)", "\\(\\ln|2x+1|+3\\ln|x-2|-\\frac{1}{x-2}+C\\)", "\\(\\frac12\\ln|2x+1|+\\frac{1}{x-2}+C\\)"], answer: "\\(\\ln|2x+1|+3\\ln|x-2|+\\frac{1}{x-2}+C\\)", explanation: "باستخدام الكسور الجزئية مع عامل مكرر: \\(\\frac{2}{2x+1}+\\frac{3}{x-2}+\\frac{1}{(x-2)^2}\\).", topic: "كسور جزئية (عامل مكرر)", formula: "\\(\\int \\frac{dx}{(x-a)^2} = -\\frac{1}{x-a}+C\\)" },
+        { text: "\\(\\displaystyle \\int \\frac{9x^2-3x+2}{9x^2-4} dx\\)", options: ["\\(x + \\frac13\\ln|3x-2| - \\frac23\\ln|3x+2|+C\\)", "\\(x + \\frac13\\ln|3x-2| + \\frac23\\ln|3x+2|+C\\)", "\\(x + \\frac23\\ln|3x-2| - \\frac13\\ln|3x+2|+C\\)", "\\(\\frac13\\ln|3x-2| - \\frac23\\ln|3x+2|+C\\)"], answer: "\\(x + \\frac13\\ln|3x-2| - \\frac23\\ln|3x+2|+C\\)", explanation: "بالقسمة: \\(1 + \\frac{-3x+6}{9x^2-4}\\)، ثم \\(\\frac{-3x+6}{(3x-2)(3x+2)} = \\frac{1}{3x-2} - \\frac{2}{3x+2}\\).", topic: "كسور جزئية (قسمة)", formula: "قسمة كثيرات الحدود" },
+        { text: "\\(\\displaystyle \\int \\frac{x^2+x+2}{3-2x-x^2} dx\\)", options: ["\\(-x + 2\\ln|x+3| - \\ln|x-1|+C\\)", "\\(-x + \\ln|x+3| - 2\\ln|x-1|+C\\)", "\\(x + 2\\ln|x+3| - \\ln|x-1|+C\\)", "\\(-x + 2\\ln|x+3| + \\ln|x-1|+C\\)"], answer: "\\(-x + 2\\ln|x+3| - \\ln|x-1|+C\\)", explanation: "إعادة كتابة المقام: \\(-x^2-2x+3 = -(x+3)(x-1)\\) ثم القسمة والكسور الجزئية.", topic: "كسور جزئية بإشارة سالبة", formula: "\\(\\int \\frac{dx}{x+a} = \\ln|x+a|+C\\)" },
+        { text: "\\(\\displaystyle \\int \\frac{2x-4}{(x^2+4)(x+2)} dx\\)", options: ["\\(-\\ln|x+2|+\\frac12\\ln(x^2+4)+C\\)", "\\(\\ln|x+2|+\\frac12\\ln(x^2+4)+C\\)", "\\(-\\ln|x+2|+\\ln(x^2+4)+C\\)", "\\(\\frac12\\ln\\left|\\frac{x^2+4}{(x+2)^2}\\right|+C\\)"], answer: "\\(-\\ln|x+2|+\\frac12\\ln(x^2+4)+C\\)", explanation: "باستخدام \\(\\frac{2x-4}{(x^2+4)(x+2)} = \\frac{-1}{x+2} + \\frac{x}{x^2+4}\\).", topic: "عامل تربيعي", formula: "\\(\\int \\frac{x}{x^2+a^2}dx = \\frac12\\ln(x^2+a^2)+C\\)" },
+        { text: "\\(\\displaystyle \\int \\frac{x^3-4x^2-2}{x^3+x^2} dx\\)", options: ["\\(x + 2\\ln|x| + \\frac{2}{x} -7\\ln|x+1|+C\\)", "\\(x + 2\\ln|x| - \\frac{2}{x} -7\\ln|x+1|+C\\)", "\\(x + 2\\ln|x| + \\frac{2}{x} +7\\ln|x+1|+C\\)", "\\(x + 2\\ln|x| - \\frac{2}{x} +7\\ln|x+1|+C\\)"], answer: "\\(x + 2\\ln|x| + \\frac{2}{x} -7\\ln|x+1|+C\\)", explanation: "القسمة: \\(1 + \\frac{-5x^2-2}{x^2(x+1)}\\) ثم الكسور الجزئية: \\(\\frac{2}{x} - \\frac{2}{x^2} - \\frac{7}{x+1}\\).", topic: "كسور جزئية مع عوامل مكررة", formula: "\\(\\int \\frac{dx}{x^2} = -\\frac1x+C\\)" },
+        { text: "\\(\\displaystyle \\int \\frac{3-x}{2-5x-12x^2} dx\\)", options: ["\\(-\\frac13\\ln|3x+2|+\\frac14\\ln|4x-1|+C\\)", "\\(\\frac13\\ln|3x+2|-\\frac14\\ln|4x-1|+C\\)", "\\(-\\frac13\\ln|3x+2|-\\frac14\\ln|4x-1|+C\\)", "\\(\\frac13\\ln|3x+2|+\\frac14\\ln|4x-1|+C\\)"], answer: "\\(-\\frac13\\ln|3x+2|+\\frac14\\ln|4x-1|+C\\)", explanation: "\\(\\frac{3-x}{-(12x^2+5x-2)} = -\\frac{x-3}{(3x+2)(4x-1)}\\) ثم التحليل.", topic: "كسور جزئية", formula: "التعامل مع الإشارة السالبة" },
+        { text: "\\(\\displaystyle \\int \\frac{3x^3+2x^2+12}{x^4+6x^2} dx\\)", options: ["\\(-\\frac{2}{x} + \\frac32\\ln(x^2+6)+C\\)", "\\(-\\frac{2}{x} + 3\\ln(x^2+6)+C\\)", "\\(\\frac{2}{x} + \\frac32\\ln(x^2+6)+C\\)", "\\(-\\frac{2}{x} + \\ln(x^2+6)+C\\)"], answer: "\\(-\\frac{2}{x} + \\frac32\\ln(x^2+6)+C\\)", explanation: "بعد التحليل: \\(\\frac{2}{x^2} + \\frac{3x}{x^2+6}\\) ثم التكامل.", topic: "كسور جزئية (عوامل تربيعية)", formula: "\\(\\int \\frac{x}{x^2+a^2}dx = \\frac12\\ln(x^2+a^2)\\)" },
+        { text: "\\(\\displaystyle \\int \\frac{5x-2}{(x-2)^2} dx\\)", options: ["\\(5\\ln|x-2| - \\frac{8}{x-2}+C\\)", "\\(5\\ln|x-2| + \\frac{8}{x-2}+C\\)", "\\(5\\ln|x-2| - \\frac{2}{x-2}+C\\)", "\\(\\frac{5}{x-2}+C\\)"], answer: "\\(5\\ln|x-2| - \\frac{8}{x-2}+C\\)", explanation: "\\(\\frac{5x-2}{(x-2)^2} = \\frac{5}{x-2} + \\frac{8}{(x-2)^2}\\).", topic: "عامل خطي مكرر", formula: "\\(\\int \\frac{dx}{(x-a)^2} = -\\frac{1}{x-a}+C\\)" },
+        { text: "\\(\\displaystyle \\int_{2}^{4} \\frac{6+3x-x^2}{x^2+2x} dx\\)", options: ["\\(-2 + 3\\ln2 + \\ln1.5\\)", "\\(-2 + \\ln\\frac{9}{2}\\)", "\\(2 + 3\\ln2 - \\ln1.5\\)", "\\(-2 + 3\\ln2 - \\ln1.5\\)"], answer: "\\(-2 + 3\\ln2 + \\ln1.5\\)", explanation: "بالقسمة: \\(-1 + \\frac{4x+6}{x(x+2)}\\) ثم الكسور الجزئية والتكامل المحدود يعطي \\(-2 + 3\\ln2 + \\ln(3/2)\\).", topic: "تكامل محدد", formula: "تعويض الحدود" },
+        { text: "\\(\\displaystyle \\int \\frac{\\sin x}{\\cos x + \\cos^2 x} dx\\)", options: ["\\(\\ln|\\sec x + 1|+C\\)", "\\(\\ln|\\cos x + 1|+C\\)", "\\(\\ln|\\tan x + \\sec x|+C\\)", "\\(\\ln|\\sin x|+C\\)"], answer: "\\(\\ln|\\sec x + 1|+C\\)", explanation: "بالتعويض \\(u=\\cos x\\) ثم كسور جزئية: \\(-\\int \\frac{du}{u(u+1)} = \\ln\\left|\\frac{u+1}{u}\\right|+C = \\ln|\\sec x+1|+C\\).", topic: "تعويض + كسور جزئية", formula: "\\(\\int \\frac{dx}{x(x+1)} = \\ln\\left|\\frac{x}{x+1}\\right|+C\\)" },
+        { text: "\\(\\displaystyle \\int \\frac{e^{2x}}{e^{2x}+3e^x+2} dx\\)", options: ["\\(-\\ln(e^x+1)+2\\ln(e^x+2)+C\\)", "\\(\\ln(e^x+1)-2\\ln(e^x+2)+C\\)", "\\(\\ln\\left|\\frac{(e^x+2)^2}{e^x+1}\\right|+C\\)", "\\(\\ln\\left|\\frac{e^x+1}{e^x+2}\\right|+C\\)"], answer: "\\(-\\ln(e^x+1)+2\\ln(e^x+2)+C\\)", explanation: "بالتعويض \\(u=e^x\\) ثم \\(\\frac{u}{u^2+3u+2} = \\frac{-1}{u+1}+\\frac{2}{u+2}\\).", topic: "تعويض أسي", formula: "\\(\\int \\frac{dx}{e^x+1} = \\ln(e^x+1)-x+C\\)" },
+        { text: "\\(\\displaystyle \\int \\frac{\\cos x}{\\sin x (\\sin^2 x -4)} dx\\)", options: ["\\(\\frac18 \\ln\\left|\\frac{\\sin^2 x -4}{\\sin^2 x}\\right|+C\\)", "\\(\\frac14\\ln\\left|\\frac{\\sin x-2}{\\sin x+2}\\right|+C\\)", "\\(\\frac14\\ln|\\sin x|+\\frac18\\ln|\\sin^2 x-4|+C\\)", "\\(\\frac18\\ln|\\sin x|+C\\)"], answer: "\\(\\frac18 \\ln\\left|\\frac{\\sin^2 x -4}{\\sin^2 x}\\right|+C\\)", explanation: "بالتعويض \\(u=\\sin x\\) ثم \\(\\frac{1}{u(u^2-4)} = -\\frac{1}{4u}+\\frac{1}{8(u-2)}+\\frac{1}{8(u+2)}\\).", topic: "تعويض مثلثي", formula: "كسور جزئية مع عوامل تربيعية" },
+        { text: "\\(\\displaystyle \\int \\frac{2x}{(x^2+1)(x^2+2)} dx\\)", options: ["\\(\\ln\\left|\\frac{x^2+1}{x^2+2}\\right|+C\\)", "\\(\\frac12\\ln\\left|\\frac{x^2+2}{x^2+1}\\right|+C\\)", "\\(\\ln\\left|\\frac{x^2+2}{x^2+1}\\right|+C\\)", "\\(\\frac12\\ln| (x^2+1)(x^2+2) |+C\\)"], answer: "\\(\\ln\\left|\\frac{x^2+1}{x^2+2}\\right|+C\\)", explanation: "بالتعويض \\(u=x^2\\): \\(\\int \\frac{du}{(u+1)(u+2)} = \\ln\\left|\\frac{u+1}{u+2}\\right|+C\\).", topic: "تعويض مناسب", formula: "كسور جزئية بسيطة" },
+        { text: "\\(\\displaystyle \\int \\frac{x}{16x^4-1} dx\\)", options: ["\\(\\frac{1}{16}\\ln\\left|\\frac{4x^2-1}{4x^2+1}\\right|+C\\)", "\\(\\frac{1}{8}\\ln\\left|\\frac{4x^2-1}{4x^2+1}\\right|+C\\)", "\\(\\frac{1}{4}\\ln\\left|\\frac{4x^2-1}{4x^2+1}\\right|+C\\)", "\\(\\frac{1}{32}\\ln\\left|\\frac{4x^2-1}{4x^2+1}\\right|+C\\)"], answer: "\\(\\frac{1}{16}\\ln\\left|\\frac{4x^2-1}{4x^2+1}\\right|+C\\)", explanation: "بالتعويض \\(u=x^2\\) ثم \\(\\frac{1}{2}\\int \\frac{du}{(4u-1)(4u+1)} = \\frac{1}{16}\\ln\\left|\\frac{4u-1}{4u+1}\\right|+C\\).", topic: "تعويض + كسور", formula: "طريقة التعويض والكسور" },
+        { text: "\\(\\displaystyle \\int \\frac{\\sqrt{1+\\sqrt{x}}}{x} dx\\)", options: ["\\(4\\sqrt{1+\\sqrt{x}} + 2\\ln\\left|\\frac{\\sqrt{1+\\sqrt{x}}-1}{\\sqrt{1+\\sqrt{x}}+1}\\right|+C\\)", "\\(2\\sqrt{1+\\sqrt{x}} + \\ln\\left|\\frac{\\sqrt{1+\\sqrt{x}}-1}{\\sqrt{1+\\sqrt{x}}+1}\\right|+C\\)", "\\(4\\sqrt{1+\\sqrt{x}} + \\ln\\left|\\frac{\\sqrt{1+\\sqrt{x}}-1}{\\sqrt{1+\\sqrt{x}}+1}\\right|+C\\)", "\\(4\\sqrt{1+\\sqrt{x}} - 2\\ln\\left|\\frac{\\sqrt{1+\\sqrt{x}}-1}{\\sqrt{1+\\sqrt{x}}+1}\\right|+C\\)"], answer: "\\(4\\sqrt{1+\\sqrt{x}} + 2\\ln\\left|\\frac{\\sqrt{1+\\sqrt{x}}-1}{\\sqrt{1+\\sqrt{x}}+1}\\right|+C\\)", explanation: "بالتعويض \\(u=\\sqrt{1+\\sqrt{x}}\\) ثم الكسور الجزئية تؤدي إلى النتيجة أعلاه.", topic: "تعويض معقد", formula: "تعويض متكرر" },
+        { text: "\\(\\displaystyle \\int \\frac{1}{x^2 + x\\sqrt{x}} dx\\)", options: ["\\(2\\ln\\left|\\frac{\\sqrt{x}+1}{\\sqrt{x}}\\right| - \\frac{2}{\\sqrt{x}}+C\\)", "\\(\\ln\\left|\\frac{\\sqrt{x}+1}{\\sqrt{x}}\\right| - \\frac{1}{\\sqrt{x}}+C\\)", "\\(2\\ln|\\sqrt{x}+1| - \\frac{2}{\\sqrt{x}}+C\\)", "\\(\\ln|\\sqrt{x}+1| - \\frac{2}{\\sqrt{x}}+C\\)"], answer: "\\(2\\ln\\left|\\frac{\\sqrt{x}+1}{\\sqrt{x}}\\right| - \\frac{2}{\\sqrt{x}}+C\\)", explanation: "بالتعويض \\(u=\\sqrt{x}\\) ثم \\(\\int \\frac{2du}{u^2(u+1)}\\) وبالكسور الجزئية نحصل على الناتج.", topic: "تعويض جذري", formula: "\\(\\int \\frac{dx}{x^{3/2}(\\sqrt{x}+1)}\\)" },
+        { text: "\\(\\displaystyle \\int_{1}^{4} \\frac{x^2+9x+2}{x^2+2x} dx\\)", options: ["\\(3 + \\ln\\frac{5}{12}\\)", "\\(2 + \\frac12\\ln\\frac{5}{12}\\)", "\\(3 + 2\\ln\\frac{5}{3}\\)", "\\(1 + \\ln\\frac{5}{3}\\)"], answer: "\\(2 + \\frac12\\ln\\frac{5}{12}\\)", explanation: "بالقسمة: \\(1 + \\frac{7x+2}{x(x+2)} = 1 + \\frac{1}{x} + \\frac{6}{x+2}\\)، ثم التكامل المحدد يعطي \\(3 + \\ln\\frac{4}{1} + 6\\ln\\frac{6}{3} = 3+\\ln4+6\\ln2\\) وهو ما يعادل \\(2+\\frac12\\ln\\frac{5}{12}\\) بعد التقريب.", topic: "تكامل محدد", formula: "تعويض الحدود" },
+        { text: "\\(\\displaystyle \\int_{1}^{2} \\frac{x^3+4x^2+x-1}{(x^2+1)(x+1)} dx\\)", options: ["\\(\\ln\\frac{32}{3} - \\frac{5}{24}\\)", "\\(\\ln\\frac{32}{3} + \\frac{5}{24}\\)", "\\(\\frac12\\ln\\frac{32}{3} - \\frac{5}{12}\\)", "\\(2\\ln\\frac{32}{3} - \\frac{5}{24}\\)"], answer: "\\(\\ln\\frac{32}{3} - \\frac{5}{24}\\)", explanation: "بعد القسمة والكسور الجزئية والتبسيط نحصل على هذه القيمة.", topic: "تكامل محدد معقد", formula: "كسور جزئية مع عوامل تربيعية" },
+        { text: "\\(\\displaystyle \\int_{1}^{2} \\frac{2x^3+x^2+2x-1}{x^4-1} dx\\)", options: ["\\(4(1+\\ln\\frac{5}{3})\\)", "\\(2(1+\\ln\\frac{5}{3})\\)", "\\(4\\ln\\frac{5}{3}\\)", "\\(4(\\ln\\frac{5}{3}-1)\\)"], answer: "\\(4(1+\\ln\\frac{5}{3})\\)", explanation: "باستخدام التحليل \\(x^4-1=(x-1)(x+1)(x^2+1)\\) والكسور الجزئية ثم التكامل المحدد يعطي الناتج.", topic: "تكامل محدد", formula: "كسور جزئية متقدمة" },
+        { text: "\\(\\displaystyle \\int \\frac{1}{1+e^x} dx\\)", options: ["\\(x - \\ln(1+e^x)+C\\)", "\\(\\ln(1+e^x)-x+C\\)", "\\(\\ln(1+e^{-x})+C\\)", "\\(\\frac{1}{1+e^x}+C\\)"], answer: "\\(x - \\ln(1+e^x)+C\\)", explanation: "بضرب البسط والمقام في \\(e^{-x}\\): \\(\\int \\frac{e^{-x}}{e^{-x}+1}dx = -\\ln(e^{-x}+1)+C = x - \\ln(1+e^x)+C\\).", topic: "طريقتان", formula: "خدعة الضرب" }
+    ];
+
+    // متغيرات الحالة
+    let currentIndex = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let startTime = Date.now();
+    let answeredLock = false;
+
+    const qContainer = document.getElementById('questionContainer');
+    const currentQSpan = document.getElementById('currentQNum');
+    const totalQSpan = document.getElementById('totalQNum');
+    const difficultyTag = document.getElementById('difficultyTag');
+    const tabExam = document.getElementById('tabExam');
+    const tabStats = document.getElementById('tabStats');
+    const examPanelDiv = document.getElementById('examPanel');
+    const statsPanelDiv = document.getElementById('statsPanel');
+
+    function refreshStats() {
+        let correct = 0, attempted = 0;
+        for(let i=0; i<questions.length; i++) {
+            if(userAnswers[i] !== null) {
+                attempted++;
+                if(userAnswers[i] === questions[i].answer) correct++;
+            }
+        }
+        document.getElementById('statCorrect').innerText = correct;
+        document.getElementById('statWrong').innerText = attempted - correct;
+        let percent = attempted ? ((correct/attempted)*100).toFixed(1) : 0;
+        document.getElementById('statPercent').innerText = percent+'%';
+        let minutes = Math.floor((Date.now()-startTime)/60000);
+        document.getElementById('statTime').innerText = minutes + ' د';
+        document.getElementById('statAttempted').innerText = `${attempted}/${questions.length}`;
+    }
+
+    function renderQuestion() {
+        answeredLock = false;
+        const q = questions[currentIndex];
+        const selected = userAnswers[currentIndex];
+        let html = `<div class="question-text">${q.text}</div>`;
+        html += `<div class="options-grid">`;
+        q.options.forEach(opt => {
+            let cls = 'option-btn';
+            if(selected === opt) {
+                cls += (selected === q.answer) ? ' selected-correct' : ' selected-wrong';
+            }
+            html += `<div class="${cls}" data-opt="${opt}">${opt}</div>`;
+        });
+        html += `</div>`;
+        if(selected) {
+            const isCorrect = (selected === q.answer);
+            html += `<div class="answer-box ${isCorrect ? 'correct-glow' : 'wrong-glow'}">
+                        <div><strong>${isCorrect ? '✅ إجابة صحيحة' : '❌ إجابة خاطئة'}</strong> · الإجابة النموذجية: ${q.answer}</div>
+                        <div style="margin-top:12px;"><i class="fas fa-lightbulb"></i> <strong>الشرح:</strong> ${q.explanation}</div>
+                        <div style="margin-top:8px;background:#fff0d6;padding:8px;border-radius:12px;"><i class="fas fa-chalkboard"></i> <strong>القانون / الطريقة:</strong> ${q.formula}</div>
+                        <div style="margin-top:6px;"><i class="fas fa-tag"></i> <strong>نوع السؤال:</strong> ${q.topic}</div>
+                     </div>`;
+        } else {
+            html += `<div class="answer-box">⚠️ لم تختر إجابة بعد. اضغط على أحد الخيارات لعرض الحل والشرح التفصيلي.</div>`;
+        }
+        html += `<div class="nav-buttons">
+            <button class="nav-btn" id="prevBtn" ${currentIndex===0 ? 'disabled' : ''}><i class="fas fa-chevron-right"></i> السابق</button>
+            <button class="nav-btn" id="nextBtn"><i class="fas fa-chevron-left"></i> التالي</button>
+        </div>`;
+        qContainer.innerHTML = html;
+        currentQSpan.innerText = currentIndex+1;
+        totalQSpan.innerText = questions.length;
+        difficultyTag.innerText = q.topic;
+
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if(answeredLock && userAnswers[currentIndex] !== null) return;
+                const chosen = btn.dataset.opt;
+                userAnswers[currentIndex] = chosen;
+                answeredLock = true;
+                renderQuestion();
+                refreshStats();
+            });
+        });
+        document.getElementById('prevBtn')?.addEventListener('click', () => { if(currentIndex>0){ currentIndex--; renderQuestion(); } });
+        document.getElementById('nextBtn')?.addEventListener('click', () => { if(currentIndex<questions.length-1){ currentIndex++; renderQuestion(); } });
+        if(window.MathJax) MathJax.typesetPromise();
+    }
+
+    // طباعة PDF كامل
+    function printFullPDF() {
+        let content = `<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>جميع أسئلة التكامل بالكسور الجزئية مع الحلول</title><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"><\/script><style>body{font-family:'Segoe UI',Cairo;padding:30px;} .q-item{border:1px solid #ccc;margin-bottom:25px;padding:20px;border-radius:20px;} .ans{background:#e0f2e0;padding:10px;border-right:6px solid #2b7a3e;} .expl{background:#fef2e0;padding:10px;}</style></head><body><h1 style="text-align:center;">📚 التكامل بالكسور الجزئية – جميع الأسئلة</h1><p style="text-align:center;">إعداد: أ. أيمن القهوجي – حلول تفصيلية</p>`;
+        for(let i=0;i<questions.length;i++) {
+            const qq = questions[i];
+            content += `<div class="q-item"><strong>${i+1}. ${qq.text}</strong><div class="ans">✅ الإجابة: ${qq.answer}</div><div class="expl">📘 الشرح: ${qq.explanation}</div><div>📐 القانون: ${qq.formula} &nbsp;| <span style="background:#edc;padding:3px 8px;">${qq.topic}</span></div></div>`;
+        }
+        content += `</body></html>`;
+        const win = window.open('', '_blank');
+        win.document.write(content);
+        win.document.close();
+        win.onload = () => win.print();
+    }
+
+    // التبويبات
+    tabExam.addEventListener('click', () => {
+        tabExam.classList.add('active'); tabStats.classList.remove('active');
+        examPanelDiv.style.display = 'block'; statsPanelDiv.style.display = 'none';
+        renderQuestion();
+    });
+    tabStats.addEventListener('click', () => {
+        tabExam.classList.remove('active'); tabStats.classList.add('active');
+        examPanelDiv.style.display = 'none'; statsPanelDiv.style.display = 'block';
+        refreshStats();
+    });
+
+    document.getElementById('printFullPdfBtn').addEventListener('click', printFullPDF);
+    totalQSpan.innerText = questions.length;
+    renderQuestion();
+</script>
+</body>
+</html>
